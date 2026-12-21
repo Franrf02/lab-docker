@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Instalar dependencias antes de copiar el notebook para aprovechar la cache de capas
+RUN pip install --no-cache-dir jupyter numpy numba
+
+# Copiar el notebook del Lab 5 al directorio /app del contenedor
+COPY reduc-operation-array-par-alumno14.ipynb /app/
+
+# Comando por defecto al lanzar el contenedor
+CMD ["ipython", "/app/reduc-operation-array-par-alumno14.ipynb", "10**5"]
